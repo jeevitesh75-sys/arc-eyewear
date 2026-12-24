@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#060608" />
+<title>ARC — Your turn.</title>
+<meta name="description" content="ARC eyewear — a real-time 3D ride through the lens." />
+</head>
+<body>
+<div id="loader"><svg viewBox="0 0 300 80" width="220"><g fill="none" stroke="#F5F5F7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"><path d="M10 70 L50 10 L90 70" /><path d="M110 70 V10 H150 Q170 10 170 30 Q170 50 150 50 H110 M150 50 L172 70" /><path d="M280 20 Q270 10 250 10 Q215 10 215 40 Q215 70 250 70 Q270 70 280 60" /></g></svg><div id="loadnum">000</div><i id="loadbar"></i></div>
+<div id="scroller"></div>
+<canvas id="gl"></canvas>
+<div id="stageDrag"></div>
+
+<header id="nav">
+  <a id="logo" href="#" aria-label="ARC — back to start">ARC</a>
+  <nav>
+    <button data-go="ride" class="hide-m">The ride</button>
+    <button data-go="studio" class="hide-m">Studio</button>
+    <button data-go="shop">Shop all</button>
+    <button id="bagBtn" aria-label="Open bag">Bag (<span id="bagCount">0</span>)</button>
+    <button id="soundBtn" class="icon" aria-label="Toggle sound" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="snd1" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/><path id="snd0" d="M17 9l5 6M22 9l-5 6" style="display:none"/></svg></button>
+  </nav>
+</header>
+
+<section id="hero" class="layer">
+  <h1>Your<br />turn.</h1>
+  <p class="cue">↓ Scroll to ride</p>
+  <button id="heroLink" class="modelLink">Viper €240 ↗</button>
+  <div id="thumbs" role="tablist" aria-label="Flagship models"></div>
+  <button id="allBtn" class="allLink">All 6 glasses →</button>
+</section>
+
+<section id="ridehud" class="layer">
+  <div class="pill" id="ridePill"><span class="mouse"></span>Scroll to ride</div>
+  <div id="track"><i></i></div>
+  <div id="metrics"><span id="mSpeed">000</span> km/h<br /><span id="mDist">0.0</span> km</div>
+</section>
+
+<aside id="panel" aria-label="Configurator">
+  <div class="phead"><h2 id="pName">Viper</h2><span id="pPrice">€240</span></div>
+  <p class="psub" id="pSub">Sharp frame · Medium fit</p>
+  <div class="row"><label>Frame</label><span id="fLabel" class="mono"></span></div>
+  <div class="sw" id="fSw"></div>
+  <div class="row"><label>Lenses</label><span id="lLabel" class="mono"></span></div>
+  <div class="sw" id="lSw"></div>
+  <div class="row"><label for="engIn">Engraving</label><span class="mono muted">max 5</span></div>
+  <div class="eng"><input id="engIn" maxlength="5" placeholder="J.M" autocomplete="off" spellcheck="false" /><button id="engDone">Done</button></div>
+  <button id="addBtn" class="add">Add to bag</button>
+</aside>
+<div id="studioBar"><span><i class="ic">⟲</i> Drag to rotate</span><button id="explodeBtn"><i class="ic">✦</i> <span id="explodeTxt">Take apart</span></button></div>
+
+<section id="collection" role="dialog" aria-label="Collection" aria-hidden="true">
+  <button class="x" id="colClose" aria-label="Close collection">×</button>
+  <div class="colHead"><h2>Collection (6)</h2><div class="filters"><button data-f="all" class="on">All</button><button data-f="sport">Sport</button><button data-f="classic">Classic</button></div></div>
+  <div id="grid"></div>
+</section>
+
+<section id="checkout" role="dialog" aria-label="Demo checkout" aria-hidden="true">
+  <div class="chead"><h2>Demo checkout</h2><button class="x" id="coClose" aria-label="Close checkout">×</button></div>
+  <div id="items"></div>
+  <div class="total"><span>Total</span><b id="total">€0</b></div>
+  <button id="placeBtn" class="add light">Place demo order</button>
+  <p class="muted tiny">Demo only — no payment charged</p>
+</section>
+<div id="toast" role="status"></div>
+<div id="cursor"><i></i></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
